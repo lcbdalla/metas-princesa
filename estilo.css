@@ -1,0 +1,150 @@
+:root{--noite:#3a2670;--tinta:#35245c;--suave:#6a5a8c;--papel:#fff8f3;--rosa:#d93a7c;--verde:#1f8560;--azul:#2a6fc4;--ouro:#ffd76a;--cabelo:#6b3f2a;--pele:#f4c4a0;--vestido:#8a63e0}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html{background:var(--noite)}
+body{font:500 16px/1.35 Grandstander,"Trebuchet MS",sans-serif;color:var(--tinta);-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #2a6fc4;outline-offset:2px}
+h1,h2{line-height:1.15;font-weight:800;text-wrap:balance}
+#app{max-width:480px;margin:auto;min-height:100dvh;background:var(--papel);padding-bottom:calc(74px + env(safe-area-inset-bottom));overflow-x:clip}
+.ouro{background:var(--ouro);color:#4a2c00;font-weight:800;border-radius:18px;padding:14px 26px;box-shadow:0 4px 0 #e0a22f}
+.ouro:active{transform:translateY(3px);box-shadow:0 1px 0 #e0a22f}
+
+/* cena */
+.cena{position:relative;height:calc(272px + env(safe-area-inset-top));overflow:hidden;background:linear-gradient(#3a2670,#7a4aa8 48%,#f08fae 82%,#ffc9a3)}
+.cena::after{content:"";position:absolute;inset:auto -10% -34px;height:70px;border-radius:50%;background:#56358f}
+.ceu i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;animation:pisca 2.6s infinite alternate}
+.castelo-lugar{position:absolute;left:8px;bottom:12px;width:46%;max-width:190px}
+.castelo{width:100%;display:block;overflow:visible}
+.muro{fill:#c9b2ea}.portao{fill:#56358f}.telhado{fill:#6d4bab;transition:fill .8s}.janela{fill:#4a2f82;transition:fill .8s}
+.mastro{stroke:#fff}.bandeira{fill:#ffd76a}
+.luz-a .a .telhado{fill:#ff5f9c}.luz-v .v .telhado{fill:#35b985}.luz-i .i .telhado{fill:#3f9bf0}
+.luz-a .a .janela,.luz-v .v .janela,.luz-i .i .janela{fill:#ffe48a;filter:drop-shadow(0 0 6px #ffe48a);animation:acesa 1.6s infinite alternate}
+.princesa-lugar{position:absolute;right:18px;bottom:4px;width:44%;max-width:190px;z-index:1}
+.fala{position:absolute;left:12px;top:calc(14px + env(safe-area-inset-top));width:54%;background:#fff;border-radius:18px;padding:10px 13px;font-size:14.5px;z-index:2;animation:surge .4s}
+.fala b{display:block;font-size:18px;font-weight:800;overflow-wrap:anywhere}
+.fala::after{content:"";position:absolute;right:-9px;top:44px;border:8px solid transparent;border-left-color:#fff;border-right:0}
+
+/* hoje */
+.folha{position:relative;padding:12px 14px 20px;display:grid;gap:11px;z-index:2}
+.semana{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dia{border-radius:14px;padding:6px 0 4px;min-height:58px;display:grid;justify-items:center;line-height:1.15}
+.dia small{font-size:12px;color:var(--suave)}.dia b{font-size:18px;font-weight:800}.dia i{font-size:8px;letter-spacing:1px;color:#8a63e0;height:10px;font-style:normal}
+.dia.sel{background:var(--noite);color:#fff}.dia.sel small{color:#dccff5}.dia.sel i{color:var(--ouro)}
+.dia:disabled{opacity:.4;cursor:default}
+.voltar{justify-self:center;text-decoration:underline;padding:8px;font-weight:700}
+.meta{--c:var(--rosa);--f:#ffe3ee;background:var(--f);border-radius:22px;padding:12px;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;transition:background .4s}
+.meta.v{--c:var(--verde);--f:#dcf5e6}.meta.i{--c:var(--azul);--f:#dfedff}
+.ico{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:25px}
+.ok .ico{animation:pulo .7s}
+.meta h2{font-size:19px}.meta p,.folhas em{font-size:14.5px;font-style:normal;color:#50406f}
+.folhas{display:flex;align-items:center;gap:2px;flex-wrap:wrap}.folhas span{filter:grayscale(1);opacity:.35;font-size:16px}.folhas .on{filter:none;opacity:1}.folhas em{margin-left:5px}
+.sete span{font-size:19px}.sete em{flex-basis:100%;margin-left:0}
+.marcar{grid-column:1/-1;min-height:50px;border-radius:16px;background:var(--c);color:#fff;font-weight:800;font-size:17px;box-shadow:0 4px 0 color-mix(in srgb,var(--c),#000 28%);transition:transform .1s}
+.marcar:active{transform:translateY(3px);box-shadow:none}
+.ok .marcar{background:#fff;color:var(--c);box-shadow:inset 0 0 0 3px var(--c)}
+.par{grid-column:1/-1;display:grid;grid-template-columns:1.7fr 1fr;gap:8px}
+.par .marcar{grid-column:auto}
+button.comi{min-height:50px;font-weight:700;color:#8a2453;background:#fff;border-radius:16px;line-height:1.1}
+.meta.comi button.comi{box-shadow:inset 0 0 0 3px #8a2453}
+
+/* menu */
+.menu{position:fixed;z-index:5;bottom:0;left:50%;translate:-50%;width:100%;max-width:480px;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #3a267026}
+.menu button{min-height:54px;border-radius:16px;font-size:14px;font-weight:700;color:var(--suave)}.menu span{display:block;font-size:21px;line-height:1.1}
+.menu [aria-current]{background:#ece3ff;color:var(--tinta)}
+
+/* páginas */
+.pagina{--c:#7a4fd0;padding:calc(22px + env(safe-area-inset-top)) 16px 24px;display:grid;gap:14px}
+.pagina.a{--c:var(--rosa)}.pagina.v{--c:var(--verde)}.pagina.i{--c:var(--azul)}
+.pagina h1{font-size:29px}.pagina h2{font-size:18px}
+.aviso{background:#fff0c4;border-radius:14px;padding:10px 13px;font-size:15px}
+.abas{display:grid;grid-template-columns:repeat(3,1fr);background:#eee5fa;border-radius:16px;padding:4px}
+.abas button{min-height:44px;border-radius:13px;font-weight:700}.abas [aria-pressed=true]{background:var(--c);color:#fff}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.num{background:#ffe3ee;border-radius:18px;padding:10px 4px;text-align:center}.bom .num{background:#e9defc}.v .num{background:#dcf5e6}.i .num{background:#dfedff}
+.num small,.num span{display:block;font-size:13.5px;color:#50406f}.num strong{font-size:36px;line-height:1.1;font-weight:800}
+.frase{font-size:15px}
+.mes{display:flex;justify-content:space-between;align-items:center}.mes button{width:46px;height:46px;font-size:30px;border-radius:50%;background:#eee5fa}.mes button:disabled{opacity:.3}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal small{font-size:12.5px;color:var(--suave)}
+.cal button{aspect-ratio:1;border-radius:12px;background:#f2ebf8;font-weight:700;font-size:15px;padding:0}
+.cal .sim{background:#fff0c4;font-size:19px}.v .cal .sim{background:#c8efd8}.i .cal .sim{background:#cde3ff}.cal .nao{background:#ffc4d9;font-size:19px}
+.cal .hj{box-shadow:inset 0 0 0 3px var(--c)}.cal button:disabled{opacity:.45}
+.legenda{font-size:13.5px;color:var(--suave)}
+.sonho{background:#f1e9fb;border-radius:22px;padding:16px;display:grid;gap:8px}.sonho.disney{background:#dfedff}.sonho.saude{background:#dcf5e6}
+.estrada{position:relative;height:14px;border-radius:9px;background:#fff;margin:34px 34px 8px 14px}.estrada i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--azul)}
+.carro{position:absolute;bottom:8px;font-size:30px;transform:translateX(-50%) scaleX(-1);animation:trote .6s infinite alternate}.fim{position:absolute;right:-36px;bottom:2px;font-size:34px}
+.vestir{display:grid;grid-template-columns:36% 1fr;gap:10px;align-items:center}
+fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:4px}legend{font-weight:700;font-size:14.5px;padding:4px 0}
+fieldset button{width:34px;height:34px;border-radius:50%;border:3px solid #fff}fieldset [aria-pressed=true]{box-shadow:0 0 0 3px var(--tinta)}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dupla button{min-height:48px;background:#fff;border-radius:14px;font-weight:700}
+.entrada{min-height:100dvh;margin-bottom:-74px;padding:30px 24px;display:grid;align-content:center;justify-items:center;text-align:center;gap:14px;color:#fff;background:linear-gradient(#3a2670,#7a4aa8 60%,#e07fa8)}
+.entrada .princesa{width:min(62%,34dvh)}.entrada h1{font-size:32px}.entrada .ouro{width:100%}
+
+/* festa */
+#festa{position:fixed;inset:0;z-index:20;overflow:hidden;display:grid;align-content:center;justify-items:center;gap:14px;padding:20px;text-align:center;background:radial-gradient(circle at 50% 38%,#ff9cc4,#7a3fb0 58%,#3a2670);animation:surge .3s}
+#festa.come{background:radial-gradient(circle at 50% 38%,#a9ecc0,#25906a 58%,#0f4a44)}
+#festa.ingles{background:radial-gradient(circle at 50% 38%,#a6d6ff,#3a78cf 58%,#24306f)}
+#festa.carinho{background:radial-gradient(circle at 50% 38%,#ffd3c4,#b06aa8 60%,#5a3a80)}
+#festa .princesa{width:min(68vw,44dvh,290px);position:relative}
+.recado{position:relative;background:#fff;border-radius:24px;padding:16px 22px;max-width:340px;animation:quica .6s .15s both}
+.recado h2{font-size:27px}.recado p{font-size:18px;margin-top:4px}#festa .ouro{position:relative}
+.raios{position:absolute;left:50%;top:38%;width:180vmax;height:180vmax;translate:-50% -50%;background:repeating-conic-gradient(#ffffff1f 0 10deg,transparent 0 24deg);animation:gira 40s linear infinite}
+.carinho .raios{display:none}
+.chuva span{position:absolute;top:-50px;animation:cai 3.4s linear infinite}
+
+/* princesa */
+.princesa{width:100%;display:block;overflow:visible}
+.princesa g,.princesa path{transform-box:view-box}
+.pele-traco{stroke:var(--pele);stroke-width:14;stroke-linecap:round;fill:none}
+.p,.olhos-felizes,.boca-aberta{display:none}
+.corpo{transform-origin:150px 390px;animation:respira 3s ease-in-out infinite}
+.cabeca{transform-origin:150px 158px;animation:cabeca 5s ease-in-out infinite}
+.cabelo-tras{transform-origin:150px 90px;animation:cabelo 4s ease-in-out infinite}
+.saia{transform-origin:150px 230px;animation:cabelo 3.4s ease-in-out infinite reverse}
+.olhos{transform-origin:150px 116px;animation:olho 4.5s infinite}
+.braco,.ante{transition:transform .5s}
+.braco.e{transform-origin:114px 188px;transform:rotate(22deg)}.braco.e .ante{transform-origin:100px 218px;transform:rotate(-50deg)}
+.braco.d{transform-origin:186px 188px;transform:rotate(-40deg)}.braco.d .ante{transform-origin:200px 218px;transform:rotate(-85deg)}
+.estrela{transform-origin:195px 299px;animation:brilho 1.2s infinite alternate}
+[data-pose=parada] .varinha,[data-pose=magica] .varinha,[data-pose=festa] .varinha,[data-pose=come] .cenoura,[data-pose=ingles] .fone,[data-pose=carinho] .coracao{display:inline}
+:is([data-pose=magica],[data-pose=festa],[data-pose=come]) :is(.olhos-felizes){display:inline}
+:is([data-pose=magica],[data-pose=festa],[data-pose=come]) .olhos{display:none}
+:is([data-pose=magica],[data-pose=festa],[data-pose=ingles]) .boca-aberta{display:inline}
+:is([data-pose=magica],[data-pose=festa],[data-pose=ingles]) .boca{display:none}
+[data-pose=magica] .corpo{animation:rodopio 1.6s ease-in-out 2,respira 3s 3.2s infinite}
+[data-pose=magica] .braco.d{animation:varinha .8s ease-in-out infinite alternate}[data-pose=magica] .braco.d .ante{transform:rotate(-10deg)}
+[data-pose=magica] .braco.e{transform:rotate(70deg)}[data-pose=magica] .braco.e .ante{transform:rotate(-10deg)}
+[data-pose=come] .braco.d{transform:rotate(-65deg)}[data-pose=come] .braco.d .ante{animation:morde .45s ease-in-out infinite alternate}
+[data-pose=come] .cabeca{animation:mastiga .45s ease-in-out infinite alternate}
+[data-pose=ingles] .braco.e{transform:rotate(100deg)}[data-pose=ingles] .braco.e .ante{animation:aceno .4s ease-in-out infinite alternate}
+[data-pose=ingles] .cabeca{animation:danca .6s ease-in-out infinite alternate}
+[data-pose=festa] .corpo{animation:salta .7s ease-in-out infinite alternate}
+[data-pose=festa] .braco.e{animation:bracoe .35s ease-in-out infinite alternate}[data-pose=festa] .braco.e .ante{transform:rotate(10deg)}
+[data-pose=festa] .braco.d{animation:varinha .35s ease-in-out infinite alternate}[data-pose=festa] .braco.d .ante{transform:rotate(-10deg)}
+[data-pose=carinho] .braco.e{transform:rotate(-8deg)}[data-pose=carinho] .braco.e .ante{transform:rotate(-105deg)}
+[data-pose=carinho] .braco.d{transform:rotate(8deg)}[data-pose=carinho] .braco.d .ante{transform:rotate(105deg)}
+[data-pose=carinho] .coracao{transform-origin:150px 214px;animation:bate .8s infinite alternate}
+[data-pose=carinho] .cabeca{animation:none;transform:rotate(6deg)}
+
+@keyframes respira{50%{transform:scaleY(1.012)}}
+@keyframes cabeca{30%{transform:rotate(-3deg)}70%{transform:rotate(3deg)}}
+@keyframes cabelo{50%{transform:rotate(1.6deg)}}
+@keyframes olho{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+@keyframes brilho{to{opacity:.7;transform:rotate(12deg)}}
+@keyframes acesa{to{opacity:.75}}
+@keyframes pisca{to{opacity:.15}}
+@keyframes rodopio{50%{transform:translateY(-14px) scaleX(-1)}}
+@keyframes varinha{from{transform:rotate(-105deg)}to{transform:rotate(-145deg)}}
+@keyframes bracoe{from{transform:rotate(115deg)}to{transform:rotate(145deg)}}
+@keyframes morde{from{transform:rotate(-163deg)}to{transform:rotate(-153deg)}}
+@keyframes mastiga{to{transform:rotate(3deg) translateY(2px)}}
+@keyframes aceno{from{transform:rotate(5deg)}to{transform:rotate(55deg)}}
+@keyframes danca{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes salta{to{transform:translateY(-20px)}}
+@keyframes bate{to{transform:scale(1.18)}}
+@keyframes cai{to{transform:translateY(115vh) rotate(300deg)}}
+@keyframes gira{to{transform:rotate(1turn)}}
+@keyframes surge{from{opacity:0}}
+@keyframes quica{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.06)}}
+@keyframes pulo{40%{transform:translateY(-10px) scale(1.15)}}
+@keyframes trote{to{bottom:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}.chuva{display:none}}

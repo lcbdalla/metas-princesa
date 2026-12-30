@@ -1,0 +1,17 @@
+import assert from "node:assert";
+import * as L from "./logica.js";
+assert.equal(L.segunda("2027-01-10"), "2027-01-04");
+assert.equal(L.segunda("2027-01-04"), "2027-01-04");
+assert.deepEqual(L.periodos("2027-01-02").semana, ["2027-01-01", "2027-01-02"]);
+assert.equal(L.periodos("2026-12-30").ano[0], "2026-12-28");
+assert.equal(L.dias("2027-01-01", "2027-12-31").length, 365);
+const d = { "2026-12-31": { a: 0, v: 1 }, "2027-01-01": { a: 1 }, "2027-01-02": { a: 0 }, "2027-01-04": { a: 1 }, "2027-01-05": { a: 1 } };
+assert.deepEqual(L.conta(d, "a", L.periodos("2027-01-06").ano), { sim: 3, nao: 1, vazio: 2, total: 6 });
+assert.equal(L.sequencia(d, "a", "2027-01-06"), 2);
+assert.equal(L.sequencia(d, "a", "2027-01-02"), 0);
+const v = {}; for (const x of L.dias("2027-01-04", "2027-01-08")) v[x] = { v: 1 };
+assert.equal(L.semanasVerdura(v, "2027-01-07"), 1);
+delete v["2027-01-06"]; assert.equal(L.semanasVerdura(v, "2027-01-20"), 0);
+assert.deepEqual(L.limpa({ "2027-01-01": { a: 0, v: 5 }, lixo: { a: 1 }, "2027-99-99": { a: 1 } }), { "2027-01-01": { a: 0 } });
+assert.deepEqual(L.limpa(null), {});
+console.log("ok");
